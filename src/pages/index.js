@@ -1,5 +1,15 @@
 import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
+import NavBar from "@/components/common/NavBar";
+import HeroComponent from "@/components/home/HeroComponent";
+import CustomSection from "@/components/home/CustomSection";
+import homeData from "@/data/homeData";
+import LifeStyleComponent from "@/components/home/LifeStyleComponent";
+import CultureComponent from "@/components/home/CultureComponent";
+import MiniCard from "@/components/ui/MiniCard";
+import NewsletterSignup from "@/components/common/NewsletterSignup";
+import Footer from "@/components/common/Footer";
+import { useEffect, useState } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,67 +22,124 @@ const geistMono = Geist_Mono({
 });
 
 export default function Home() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    // Function to check window width
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 1300);
+    };
+
+    handleResize(); // check on first load
+    window.addEventListener("resize", handleResize); // check on resize
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black`}
-    >
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the index.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      {isMobile ? (
+        <div className="w-full h-screen flex items-center justify-center bg-[#202020] text-white text-2xl px-[40px]">
+          Not Responsive Yet 🤐. Please Open This Link In Your PC/Laptop.
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs/pages/getting-started?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      ) : (
+        <div className="w-full min-h-screen bg-white relative">
+          <NavBar />
+          <HeroComponent
+            url={homeData[0].Hero[0].url}
+            title={homeData[0].Hero[0].title}
+            desc={homeData[0].Hero[0].desc}
+            name={homeData[0].Hero[0].name}
+          />
+
+          {/* Entertainment */}
+          <CustomSection
+            bg={"#F5F6F8"}
+            devbg={"#fff"}
+            text={"entertainment"}
+            url={homeData[0].Entertainment[0].topCard[0].url}
+            title={homeData[0].Entertainment[0].topCard[0].title}
+            desc={homeData[0].Entertainment[0].topCard[0].desc}
+            name={homeData[0].Entertainment[0].topCard[0].name}
+            right={true}
+            bottomCont={homeData[0].Entertainment[0].bottomCard}
+          />
+
+          {/* Style*/}
+          <CustomSection
+            bg={"#fff"}
+            devbg={"#F5F6F8"}
+            text={"style"}
+            url={homeData[0].Style[0].topCard[0].url}
+            title={homeData[0].Style[0].topCard[0].title}
+            desc={homeData[0].Style[0].topCard[0].desc}
+            name={homeData[0].Style[0].topCard[0].name}
+            right={false}
+            bottomCont={homeData[0].Style[0].bottomCard}
+          />
+
+          {/* Life Style */}
+          <LifeStyleComponent data={homeData[0].Lifestyle[0]} />
+
+          {/* Culture */}
+          <CultureComponent data={homeData[0].Culture} />
+
+          {/* Mini Card Section */}
+          <div className="w-full h-fit flex py-[30px] mb-[40px] mt-[100px]">
+            <div className="w-full max-w-[1300px] flex m-auto gap-[20px]">
+              {/* Right */}
+              <div className="w-full max-w-[400px] flex flex-col gap-[20px]">
+                {/* Title */}
+                <div className="w-full h-fit  flex items-end mb-[40px] gap-[4px]">
+                  <p className="text-[3rem] leading-[3rem] tracking-tight font-bold">
+                    food
+                  </p>
+                  <div className="w-[30px] h-[3px] bg-[#FF3A30]"></div>
+                  <p className="text-[3rem] leading-[3rem] tracking-tight font-bold">
+                    drinks
+                  </p>
+                </div>
+
+                {homeData[0].FoodDrinks.map((item, index) => {
+                  return (
+                    <>
+                      <MiniCard key={index} url={item.url} text={item.title} />
+                    </>
+                  );
+                })}
+              </div>
+
+              {/* Right */}
+              <div className="w-full max-w-[400px] flex flex-col gap-[20px]">
+                {/* Title */}
+                <div className="w-full h-fit  flex items-end mb-[40px] gap-[4px]">
+                  <p className="text-[3rem] leading-[3rem] tracking-tight font-bold">
+                    tech
+                  </p>
+                  <div className="w-[30px] h-[3px] bg-[#FF3A30]"></div>
+                  <p className="text-[3rem] leading-[3rem] tracking-tight font-bold">
+                    auto
+                  </p>
+                </div>
+
+                {homeData[0].TechAuto.map((item, index) => {
+                  return (
+                    <>
+                      <MiniCard key={index} url={item.url} text={item.title} />
+                    </>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* News Letter Signup */}
+          <NewsletterSignup />
+
+          {/* Footer */}
+          <Footer />
         </div>
-      </main>
-    </div>
+      )}
+    </>
   );
 }
