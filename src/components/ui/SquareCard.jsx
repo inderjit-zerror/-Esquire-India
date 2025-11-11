@@ -4,11 +4,13 @@ import Link from "next/link";
 
 const SquareCard = ({ url, mxW, title, name, date }) => {
   return (
+     
       <div
-        className="w-full h-fit flex flex-col select-none group transition-all duration-300 cursor-pointer"
-        style={{ maxWidth: mxW }}
+        className=" h-fit flex flex-col select-none group transition-all duration-300 cursor-pointer  
+        max-sm:w-[calc(50%-10px)] "
+        style={{ maxWidth: '300px' }}
       >
-        <div className="w-full h-[300px] flex">
+        <div className="w-full h-[300px] flex  max-sm:h-fit ">
           <Image
             className="w-full h-full object-cover "
             src={url}
@@ -18,10 +20,12 @@ const SquareCard = ({ url, mxW, title, name, date }) => {
         </div>
 
         {/* text */}
-        <div className="w-full h-fit py-[10px] px-[10px]">
+        <div className="w-full h-fit py-[10px] px-[10px] max-sm:px-[0px]">
           {/* title */}
-          <div className="w-full h-fit text-[#252525] flex flex-wrap text-start">
-            <h2 className="text-[1.4rem] leading-[1.4rem] tracking-tight text-wrap transition-colors duration-300 group-hover:text-red-500">
+          <div className="w-full h-fit text-[#252525] flex flex-wrap text-start ">
+            <h2 className="text-[1.4rem] leading-[1.4rem] tracking-tight text-wrap transition-colors duration-300 group-hover:text-red-500
+            max-sm:text-[1.2rem] max-sm:leading-[1.2rem]
+            ">
               {title.length > 40 ? `${title.slice(0, 40)}...` : title}
             </h2>
           </div>

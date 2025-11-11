@@ -26,24 +26,26 @@ const HeroComponent = ({url,title,desc,name}) => {
 
         {/* Inner-Description */}
         <Link href={'/detail'}>
-        <div className="w-full h-fit flex flex-col px-[40px] pb-[40px] select-none bg-[#F5F6F8]">
+        <div className="w-full h-fit flex flex-col px-[40px] pb-[40px] select-none bg-[#F5F6F8] max-sm:px-[10px]">
           {/* Title */}
-          <div className="w-full h-fit flex flex-wrap text-wrap justify-center items-center pt-[40px] text-center">
-            <h1 className="text-[3rem] leading-[3rem] tracking-tight">
+          <div className="w-full h-fit flex flex-wrap text-wrap justify-center items-center pt-[40px]  max-sm:pt-[20px] text-center">
+            <h1 className="text-[3rem] leading-[3rem] tracking-tight 
+            max-sm:text-[1.5rem] max-sm:leading-[1.5rem] F2
+            ">
               {title}
             </h1>
           </div>
 
           {/* Desc */}
-          <div className="w-full h-fit flex flex-wrap text-wrap justify-center items-center py-[13px] text-center font-light">
+          <div className="w-full h-fit flex flex-wrap text-wrap justify-center items-center py-[13px] text-center font-light max-sm:hidden">
             <p className="text-[1.2rem] leading-[1.2rem] tracking-tight">
               {desc}
             </p>
           </div>
 
           {/* Name */}
-          <div className="w-full h-fit flex flex-wrap text-wrap justify-center items-center text-center text-[#c43131]">
-            <p className="text-[1rem] leading-[1rem] uppercase tracking-tight">
+          <div className="w-full h-fit flex flex-wrap text-wrap justify-center items-center text-center text-[#c43131] max-sm:mt-[10px]">
+            <p className="text-[1rem] leading-[1rem] uppercase tracking-tight ">
               {name}
             </p>
           </div>

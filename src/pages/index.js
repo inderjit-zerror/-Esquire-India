@@ -10,6 +10,7 @@ import MiniCard from "@/components/ui/MiniCard";
 import NewsletterSignup from "@/components/common/NewsletterSignup";
 import Footer from "@/components/common/Footer";
 import { useEffect, useState } from "react";
+import MenuBar from "@/components/common/MenuBar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,27 +23,10 @@ const geistMono = Geist_Mono({
 });
 
 export default function Home() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    // Function to check window width
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 1300);
-    };
-
-    handleResize(); // check on first load
-    window.addEventListener("resize", handleResize); // check on resize
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   return (
     <>
-      {isMobile ? (
-        <div className="w-full h-screen flex items-center justify-center bg-[#202020] text-white text-2xl px-[40px]">
-          Not Responsive Yet 🤐. Please Open This Link In Your PC/Laptop.
-        </div>
-      ) : (
+
         <div className="w-full min-h-screen bg-white relative">
           <NavBar />
           <HeroComponent
@@ -85,17 +69,18 @@ export default function Home() {
           <CultureComponent data={homeData[0].Culture} />
 
           {/* Mini Card Section */}
-          <div className="w-full h-fit flex py-[30px] mb-[40px] mt-[100px]">
-            <div className="w-full max-w-[1300px] flex m-auto gap-[20px]">
-              {/* Right */}
-              <div className="w-full max-w-[400px] flex flex-col gap-[20px]">
-                {/* Title */}
-                <div className="w-full h-fit  flex items-end mb-[40px] gap-[4px]">
-                  <p className="text-[3rem] leading-[3rem] tracking-tight font-bold">
+           <div className="w-full h-fit flex py-[30px] mb-[40px] mt-[100px] max-sm:mt-[20px]">
+
+            <div className="w-full max-w-[1300px] flex m-auto gap-[20px] max-sm:flex-col">
+             
+              <div className="w-full max-w-[400px] flex flex-col gap-[20px]  max-sm:w-full max-sm:max-w-full max-sm:px-[20px]">
+                
+                <div className="w-full h-fit  flex items-end mb-[40px] gap-[4px] max-sm:mb-[10px]">
+                  <p className="text-[3rem] leading-[3rem] max-sm:text-[2rem] tracking-tight font-bold">
                     food
                   </p>
-                  <div className="w-[30px] h-[3px] bg-[#FF3A30]"></div>
-                  <p className="text-[3rem] leading-[3rem] tracking-tight font-bold">
+                  <div className="w-[30px] h-[3px] bg-[#FF3A30] max-sm:w-[20px]"></div>
+                  <p className="text-[3rem] leading-[3rem] max-sm:text-[2rem] tracking-tight font-bold">
                     drinks
                   </p>
                 </div>
@@ -105,19 +90,19 @@ export default function Home() {
                     <>
                       <MiniCard key={index} url={item.url} text={item.title} />
                     </>
-                  );
+                 );
                 })}
               </div>
 
-              {/* Right */}
-              <div className="w-full max-w-[400px] flex flex-col gap-[20px]">
-                {/* Title */}
-                <div className="w-full h-fit  flex items-end mb-[40px] gap-[4px]">
-                  <p className="text-[3rem] leading-[3rem] tracking-tight font-bold">
+              
+              <div className="w-full max-w-[400px] flex flex-col gap-[20px] max-sm:w-full  max-sm:max-w-full max-sm:max-w-full max-sm:px-[20px]">
+                
+                <div className="w-full h-fit  flex items-end mb-[40px] gap-[4px] max-sm:mb-[10px]">
+                  <p className="text-[3rem] leading-[3rem] max-sm:text-[2rem] tracking-tight font-bold">
                     tech
                   </p>
-                  <div className="w-[30px] h-[3px] bg-[#FF3A30]"></div>
-                  <p className="text-[3rem] leading-[3rem] tracking-tight font-bold">
+                  <div className="w-[30px] h-[3px] bg-[#FF3A30] max-sm:w-[20px]"></div>
+                  <p className="text-[3rem] leading-[3rem] max-sm:text-[2rem] tracking-tight font-bold">
                     auto
                   </p>
                 </div>
@@ -139,7 +124,6 @@ export default function Home() {
           {/* Footer */}
           <Footer />
         </div>
-      )}
     </>
   );
 }

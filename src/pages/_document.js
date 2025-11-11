@@ -1,12 +1,14 @@
+import MenuBar from "@/components/common/MenuBar";
 import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
   return (
     <Html lang="en">
       <Head />
-      <body className="antialiased">
+      <body className="antialiased relative">
         <Main />
         <NextScript />
+        {/* <MenuBar /> */}
       </body>
     </Html>
   );

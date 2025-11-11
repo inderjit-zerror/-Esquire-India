@@ -7,35 +7,15 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const index = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    // Function to check window width
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 1300);
-    };
-
-    handleResize(); // check on first load
-    window.addEventListener("resize", handleResize); // check on resize
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
- 
 
   return (
     <>
-      {isMobile ? (
-        <div className="w-full h-screen flex items-center justify-center bg-[#202020] text-white text-2xl px-[40px]">
-          Not Responsive Yet 🤐. Please Open This Link In Your PC/Laptop.
-        </div>
-      ) : (
         <div className="w-full min-h-screen bg-white relative">
           <NavBar />
           <SocialBar />
 
           {/*☑️ Main-Img */}
-          <div className="w-full h-screen overflow-hidden flex">
+          <div className="w-full h-screen overflow-hidden flex max-sm:h-fit max-sm:mt-[60px]">
             <Image
               className="w-full h-full object-cover"
               src={"/imags/detailimg/dimg1.jpg"}
@@ -46,17 +26,17 @@ const index = () => {
           </div>
 
           {/* Page Info */}
-          <div className="w-full h-fit max-w-[1300px] m-auto px-[30px] py-[40px] mt-[30px] flex flex-col">
+          <div className="w-full h-fit max-w-[1300px] m-auto px-[30px] py-[40px] mt-[30px] flex flex-col max-sm:px-[20px] max-sm:mt-[20px]">
             {/* Title */}
-            <div className="w-full h-fit flex justify-center items-center">
-              <h1 className="text-[3rem] leading-[3rem] text-center tracking-tight">
+            <div className="w-full h-fit flex justify-center items-center ">
+              <h1 className="text-[3rem] leading-[3rem] text-center tracking-tight max-sm:text-[1.8rem] max-sm:leading-[1.8rem] max-sm:text-center">
                 Jacob Elordi Stars In Bottega Veneta's New Dreamlike Campaign
               </h1>
             </div>
 
             {/* Desc */}
             <div className="w-full h-fit flex justify-center items-center pt-[20px]">
-              <p className="text-[1.5rem] leading-[1.5rem] text-center tracking-tight">
+              <p className="text-[1.5rem] leading-[1.5rem] text-center tracking-tight max-sm:text-[1.3rem] max-sm:leading-[1.3rem] max-sm:text-center">
                 Jacob Elordi Stars In Bottega Veneta's New Dreamlike Campaign
               </p>
             </div>
@@ -70,10 +50,10 @@ const index = () => {
           </div>
 
           {/* Contant- Container */}
-          <div className="w-full h-[600px] max-w-[900px] m-auto flex flex-col">
+          <div className="w-full h-[600px] max-w-[900px] m-auto flex flex-col max-sm:px-[20px]">
             {/* t1 */}
             <div className="w-full h-fit flex">
-              <div className="w-fit h-fit flex">
+              <div className="w-fit h-fit flex max-sm:gap-[10px]">
                 <h1 className="text-[6rem] leading-[6rem]">S</h1>
                 <div className="w-full h-fit flex flex-wrap text-wrap">
                   <p className="text-[1.2rem] ">
@@ -217,7 +197,6 @@ const index = () => {
             </p>
           </div>
         </div>
-      )}
 
       </>
   );

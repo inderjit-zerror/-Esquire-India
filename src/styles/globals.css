@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* --font-sans: var(--font-geist-sans); */
+  /* --font-mono: var(--font-geist-mono); */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +20,46 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+ background-color: white;
+ color: #202020;
+}
+
+
+@font-face {
+  font-family:'F1';
+   src: url('/fonts/F1.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family:'F2';
+   src: url('/fonts/F2.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family:'F3';
+   src: url('/fonts/F3.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family:'F4';
+   src: url('/fonts/F4.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+.F1{
+  font-family:'F1';
+}
+.F2{
+  font-family:'F2';
+}
+.F3{
+  font-family:'F3';
+}
+.F4{
+  font-family:'F4';
 }

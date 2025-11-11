@@ -104,26 +104,26 @@ const homeData = [
       {
         allCards: [
           {
-            url: "/imags/img12.jpg",
+            url: "/imags/img8.png",
             title:
               "Celestial Events Every Stargazer Should Catch This November",
             name: "BY Rudra Mulmule",
             date: "NOV 7, 2025",
           },
           {
-            url: "/imags/img13.jpg",
+            url: "/imags/img9.png",
             title: "6 Ways Your Home Could Be Secretly Sabotaging Your Focu",
             name: "BY Rudra Mulmule",
             date: "NOV 4, 2025",
           },
           {
-            url: "/imags/img14.jpg",
+            url: "/imags/img7.png",
             title: "Is The Bird Theory The Ultimate Litmus Test For Your",
             name: "BY Rudra Mulmule",
             date: "NOV 4, 2025",
           },
           {
-            url: "/imags/img15.png",
+            url: "/imags/img10.png",
             title:
               "The Luxe Travel List: Esquire India`s List Of The Finest Place",
             name: "BY Prannay Pathak",
@@ -144,7 +144,7 @@ const homeData = [
 
     Culture: [
       {
-        url: "/imags/img17.jpg",
+        url: "/imags/img20.png",
         title: "Jatin Kampani Finds Quiet Heroism in the Everyday",
         name: "BY Rudra Mulmule",
         date: "NOV 7, 2025",

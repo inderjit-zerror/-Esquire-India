@@ -1,18 +1,31 @@
 import Image from "next/image";
 import homeData from "@/data/homeData.jsx"
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import MenuBar from "./MenuBar";
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(useGSAP); 
 
 const NavBar = () => {
 
-    useEffect(()=>{
-        console.log(homeData[0].NavBar)
-    },[])
+  const ActiveMenu = () => {
+    const tl = gsap.timeline()
+    tl.to('.MENUSWITCH',{
+      right:'0%',
+      ease:'power4.inOut'
+    },'a1')
+    tl.to('.BGMENU',{
+      backgroundColor:'#1f1e1e63',
+      ease:'power4.inOut',
+    },'a1')
+  }
 
   return (
-    <div className='w-full h-fit px-[30px] flex justify-between items-center fixed top-0 left-0 z-99 border-b-[1px] border-red-500 bg-white'>
+    <div className='w-full h-fit px-[30px] max-sm:px-[10px] flex justify-between items-center fixed top-0 left-0 z-99 border-b-[1px] border-red-500 bg-white'>
 
       {/* LOGO */}
-      <div className="w-fit h-[60px] flex justify-center items-center">
+      <div className="w-fit h-[60px] flex justify-center items-center max-sm:w-[150px]">
         <Image
           src="/imags/logo.png" 
           alt="Logo"  
@@ -23,7 +36,7 @@ const NavBar = () => {
       </div>
 
       {/* MENU */}
-      <div className="w-fit h-full gap-[20px] flex text-[#212121] text-[14px] font-bold">
+      <div className="w-fit h-full gap-[20px] flex text-[#212121] text-[14px] font-bold max-xl:hidden">
         {
             homeData[0].NavBar.map((item, index)=>{
                 return(
@@ -46,7 +59,7 @@ const NavBar = () => {
         </div>
 
         {/* MENU */}
-        <div className="w-full h-full flex flex-col gap-[6px]">
+        <div onClick={ActiveMenu} className="w-full h-full flex flex-col gap-[6px] cursor-pointer">
             <div className="w-[25px] h-[2px] bg-black"></div>
             <div className="w-[25px] h-[2px] bg-black"></div>
             <div className="w-[25px] h-[2px] bg-black"></div>
@@ -54,6 +67,7 @@ const NavBar = () => {
 
       </div>
 
+      <MenuBar />
 
     </div>
   )
